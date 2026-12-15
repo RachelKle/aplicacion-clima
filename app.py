@@ -125,7 +125,9 @@ def inicio():
             session["clima"] = clima
             session["ciudad"] = ciudad
 
-        except (requests.RequestException, ValueError, KeyError):
+        except (requests.RequestException, ValueError, KeyError) as error:
+            app.logger.exception("Error al consultar el clima: %s", error)
+
             session["error"] = (
                 "No se pudo obtener el clima. "
                 "Verificá tu conexión e intentá nuevamente."
