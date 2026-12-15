@@ -162,3 +162,31 @@ def test_error_http_api(cliente, monkeypatch):
     assert respuesta.status_code == 200
     assert b"No se pudo obtener el clima" in respuesta.data
 
+
+
+def test_error_demasiadas_solicitudes(cliente, monkeypatch):
+    """Verifica el mensaje cuando la API responde con HTTP 429."""
+
+    def error_429(*args, **kwargs):
+        respuesta = requests.Response()
+        respuesta.status_code = 429
+
+        raise requests.HTTPError(
+            "429 Too Many Requests",
+            response=respuesta
+        )
+
+    monkeypatch.setattr(
+        aplicacion.requests,
+        "get",
+        error_429
+    )
+
+    respuesta = cliente.post(
+        "/",
+        data={"ciudad": "Resistencia"},
+        follow_redirects=True
+    )
+
+    assert respuesta.status_code == 200
+    assert b"demasiadas solicitudes" in respuesta.data.lower()

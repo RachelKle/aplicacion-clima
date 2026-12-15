@@ -126,13 +126,29 @@ def inicio():
             session["clima"] = clima
             session["ciudad"] = ciudad
 
+        except requests.HTTPError as error:
+
+            app.logger.exception("Error HTTP al consultar el clima")
+
+            if error.response is not None and error.response.status_code == 429:
+                session["error"] = (
+                    "El servicio recibió demasiadas solicitudes. "
+                    "Esperá unos minutos e intentá nuevamente."
+            )
+            else:
+                session["error"] = (
+                    "No se pudo obtener el clima. "
+                    "Verificá tu conexión e intentá nuevamente."
+           )
+
         except (requests.RequestException, ValueError, KeyError) as error:
+
             app.logger.exception("Error al consultar el clima: %s", error)
 
             session["error"] = (
                 "No se pudo obtener el clima. "
                 "Verificá tu conexión e intentá nuevamente."
-            )
+     )
 
         # Redirigir mediante GET
         return redirect(url_for("inicio"))
