@@ -43,6 +43,7 @@ def inicio():
     if request.method == "POST":
 
         ciudad = request.form.get("ciudad", "").strip()
+        app.logger.info("Ciudad recibida desde el formulario: %s", ciudad)
 
         if not ciudad:
             session["error"] = "Ingresá el nombre de una ciudad."
