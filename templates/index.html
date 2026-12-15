@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aplicación del Clima</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>Aplicación del Clima</h1>
+
+        <form action="/" method="POST">
+
+            <label for="ciudad">
+                Ingresa el nombre de la ciudad:
+            </label>
+
+            <input
+                type="text"
+                id="ciudad"
+                name="ciudad"
+                value="{{ ciudad }}"
+                placeholder="Ejemplo: Resistencia"
+                required
+            >
+
+            <button type="submit">
+                Consultar Clima
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if clima %}
+
+            <section class="clima-card">
+
+                <h2>
+                    {{ clima.ciudad }}, {{ clima.pais }}
+                </h2>
+
+                <p class="descripcion">
+                    {{ clima.descripcion }}
+                </p>
+
+                <p class="temperatura">
+                    {{ clima.temperatura }} °C
+                </p>
+
+                <div class="detalles">
+
+                    <p>
+                        Sensación térmica:
+                        {{ clima.sensacion }} °C
+                    </p>
+
+                    <p>
+                        Humedad:
+                        {{ clima.humedad }} %
+                    </p>
+
+                    <p>
+                        Viento:
+                        {{ clima.viento }} km/h
+                    </p>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

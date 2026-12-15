@@ -1,0 +1,135 @@
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #191919;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tarjeta principal */
+.contenedor {
+    background-color: #2d2d2d;
+    width: 610px;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* Título */
+h1 {
+    color: #7eb3f5;
+    font-size: 42px;
+    margin-bottom: 42px;
+}
+
+/* Etiqueta */
+label {
+    display: block;
+    color: white;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+/* Campo de texto */
+input {
+    width: 100%;
+    padding: 13px;
+    background-color: #414141;
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+/* Botón */
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: #7eb3f5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el mouse */
+button:hover {
+    background-color: #5999e8;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 650px) {
+    .contenedor {
+        width: 90%;
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+/* Resultado de la consulta */
+.resultado {
+    color: white;
+    font-size: 18px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* Mensaje de error */
+.error {
+    color: #ff7777;
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+/* Tarjeta con información del clima */
+.clima-card {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #383838;
+    border-radius: 10px;
+    color: white;
+}
+
+/* Nombre de la ciudad */
+.clima-card h2 {
+    color: #7eb3f5;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+/* Descripción meteorológica */
+.descripcion {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Temperatura */
+.temperatura {
+    font-size: 48px;
+    font-weight: bold;
+    color: #7eb3f5;
+    margin-bottom: 20px;
+}
+
+/* Detalles */
+.detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 17px;
+}
