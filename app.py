@@ -2,6 +2,10 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import requests
 from flask_caching import Cache
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 # Configuración de caché
@@ -11,7 +15,10 @@ app.config["CACHE_DEFAULT_TIMEOUT"] = 600
 cache = Cache(app)
 
 # Clave para manejar sesiones
-app.secret_key = "clave-temporal-clima"
+app.secret_key = os.environ.get("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("Falta configurar la variable SECRET_KEY")
 
 
 def describir_clima(codigo):
