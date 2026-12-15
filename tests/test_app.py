@@ -190,3 +190,54 @@ def test_error_demasiadas_solicitudes(cliente, monkeypatch):
 
     assert respuesta.status_code == 200
     assert b"demasiadas solicitudes" in respuesta.data.lower()
+
+def test_cache_evitar_consulta_repetida(
+    cliente, monkeypatch, respuesta_falsa
+):
+    """Verifica que la segunda consulta utilice la caché."""
+
+    llamadas = {"cantidad": 0}
+
+    def respuesta_simulada(url, **kwargs):
+        llamadas["cantidad"] += 1
+
+        if "geocoding" in url:
+            return respuesta_falsa({
+                "results": [{
+                    "name": "Resistencia",
+                    "country": "Argentina",
+                    "latitude": -27.45,
+                    "longitude": -58.98
+                }]
+            })
+
+        return respuesta_falsa({
+            "current": {
+                "temperature_2m": 24.1,
+                "apparent_temperature": 27.0,
+                "relative_humidity_2m": 80,
+                "wind_speed_10m": 7.6,
+                "weather_code": 0
+            }
+        })
+
+    monkeypatch.setattr(
+        aplicacion.requests,
+        "get",
+        respuesta_simulada
+    )
+
+    cliente.post(
+        "/",
+        data={"ciudad": "Resistencia"},
+        follow_redirects=True
+    )
+
+    cliente.post(
+        "/",
+        data={"ciudad": "Resistencia"},
+        follow_redirects=True
+    )
+
+    assert llamadas["cantidad"] == 2
+    

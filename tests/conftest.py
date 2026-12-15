@@ -4,8 +4,8 @@ import app as aplicacion
 
 @pytest.fixture
 def cliente():
+    aplicacion.cache.clear()
     return aplicacion.app.test_client()
-
 
 @pytest.fixture
 def respuesta_falsa():

@@ -1,8 +1,14 @@
 
 from flask import Flask, render_template, request, redirect, url_for, session
 import requests
+from flask_caching import Cache
 
 app = Flask(__name__)
+# Configuración de caché
+app.config["CACHE_TYPE"] = "SimpleCache"
+app.config["CACHE_DEFAULT_TIMEOUT"] = 600
+
+cache = Cache(app)
 
 # Clave para manejar sesiones
 app.secret_key = "clave-temporal-clima"
@@ -47,6 +53,15 @@ def inicio():
 
         if not ciudad:
             session["error"] = "Ingresá el nombre de una ciudad."
+            return redirect(url_for("inicio"))
+                # Consultar primero la caché
+        clave_cache = f"clima_{ciudad.lower()}"
+
+        clima_guardado = cache.get(clave_cache)
+
+        if clima_guardado:
+            session["clima"] = clima_guardado
+            session["ciudad"] = ciudad
             return redirect(url_for("inicio"))
 
         try:
@@ -121,7 +136,9 @@ def inicio():
                     actual["weather_code"]
                 )
             }
-
+            
+                    # Guardar el resultado durante 10 minutos
+            cache.set(clave_cache, clima, timeout=600)
             # Guardar resultados temporalmente
             session["clima"] = clima
             session["ciudad"] = ciudad
